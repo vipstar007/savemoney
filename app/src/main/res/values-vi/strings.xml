@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SaveMoney</string>
+
+    <!-- Navigation (4 tabs) -->
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_transactions">Giao dịch</string>
+    <string name="nav_funds">Quỹ</string>
+    <string name="nav_explore">Khám phá</string>
+
+    <!-- Home -->
+    <string name="home_total_balance">Tổng số dư</string>
+    <string name="home_income">Thu nhập</string>
+    <string name="home_expense">Chi tiêu</string>
+    <string name="home_this_month">Tháng này</string>
+    <string name="home_recent_transactions">Giao dịch gần đây</string>
+    <string name="home_see_all">Xem tất cả</string>
+    <string name="home_no_transactions">Chưa có giao dịch nào</string>
+    <string name="home_add_first">Thêm giao dịch đầu tiên</string>
+
+    <!-- Transactions -->
+    <string name="transaction_add">Thêm giao dịch</string>
+    <string name="transaction_edit">Sửa giao dịch</string>
+    <string name="transaction_delete">Xoá</string>
+    <string name="transaction_income">Thu nhập</string>
+    <string name="transaction_expense">Chi tiêu</string>
+    <string name="transaction_amount">Số tiền</string>
+    <string name="transaction_category">Danh mục</string>
+    <string name="transaction_fund">Quỹ</string>
+    <string name="transaction_note">Ghi chú</string>
+    <string name="transaction_date">Ngày</string>
+    <string name="transaction_save">Lưu</string>
+    <string name="transaction_deleted">Đã xoá giao dịch</string>
+    <string name="transaction_undo">Hoàn tác</string>
+
+    <!-- Funds -->
+    <string name="fund_title">Quỹ của tôi</string>
+    <string name="fund_add">Tạo quỹ</string>
+    <string name="fund_name">Tên quỹ</string>
+    <string name="fund_target">Mục tiêu</string>
+    <string name="fund_current">Số dư hiện tại</string>
+    <string name="fund_progress">Tiến độ</string>
+    <string name="fund_wizard_title">Thiết lập Quỹ</string>
+    <string name="fund_wizard_subtitle">Nhập tổng số tiền hiện có để bắt đầu</string>
+    <string name="fund_wizard_total">Tổng số tiền bạn đang có</string>
+    <string name="fund_wizard_suggest">Gợi ý phân bổ quỹ</string>
+    <string name="fund_wizard_confirm">Tạo các quỹ</string>
+    <string name="fund_type_basic">Thiết yếu</string>
+    <string name="fund_type_saving">Tiết kiệm</string>
+    <string name="fund_type_daily">Hàng ngày</string>
+    <string name="fund_notify_daily">Thông báo số dư hàng ngày</string>
+    <string name="fund_notify_threshold">Cảnh báo khi số dư dưới</string>
+    <string name="fund_balance_low">Số dư thấp!</string>
+    <string name="fund_salary_setup">Thiết lập lương hàng tháng</string>
+    <string name="fund_salary_amount">Số tiền lương</string>
+    <string name="fund_salary_day">Ngày nhận lương (ngày trong tháng)</string>
+    <string name="fund_allocation_percent">% phân bổ</string>
+    <string name="fund_total_100">Tổng phải bằng 100%</string>
+
+    <!-- Strategy -->
+    <string name="strategy_title">Chiến thuật tiết kiệm</string>
+    <string name="strategy_503020">Quy tắc 50/30/20</string>
+    <string name="strategy_503020_desc">50% nhu cầu thiết yếu · 30% mong muốn · 20% tiết kiệm</string>
+    <string name="strategy_envelope">Phương pháp Phong bì</string>
+    <string name="strategy_envelope_desc">Phân bổ tiền vào các phong bì theo từng danh mục</string>
+    <string name="strategy_zerobased">Ngân sách Zero-Based</string>
+    <string name="strategy_zerobased_desc">Mỗi đồng tiền đều có mục đích cho đến khi số dư = 0</string>
+    <string name="strategy_market_aware">Kế hoạch theo Thị trường</string>
+    <string name="strategy_market_aware_desc">Điều chỉnh quỹ dựa trên giá thị trường hiện tại</string>
+    <string name="strategy_apply">Áp dụng chiến thuật này</string>
+    <string name="strategy_your_data">Dựa trên dữ liệu của bạn</string>
+    <string name="strategy_monthly_income">Thu nhập hàng tháng</string>
+    <string name="strategy_suggested_amount">Số tiền gợi ý</string>
+
+    <!-- Market -->
+    <string name="market_title">Giá thị trường</string>
+    <string name="market_updated">Cập nhật: %1$s</string>
+    <string name="market_offline">Chế độ ngoại tuyến – hiển thị dữ liệu cũ</string>
+    <string name="market_refresh">Làm mới</string>
+    <string name="market_fuel">Xăng dầu</string>
+    <string name="market_electricity">Điện</string>
+    <string name="market_food">Thực phẩm</string>
+    <string name="market_gas">Gas</string>
+    <string name="market_alert_title">Cảnh báo giá</string>
+    <string name="market_alert_desc">%1$s tăng %2$s. Quỹ %3$s của bạn có thể cần điều chỉnh.</string>
+    <string name="market_apply_suggestion">Áp dụng gợi ý</string>
+    <string name="market_price_up">↑ Tăng %1$s%%</string>
+    <string name="market_price_down">↓ Giảm %1$s%%</string>
+    <string name="market_price_same">Không thay đổi</string>
+
+    <!-- Community -->
+    <string name="community_title">Cộng đồng</string>
+    <string name="community_feed">Chia sẻ chiến thuật</string>
+    <string name="community_post_new">Đăng chiến thuật</string>
+    <string name="community_filter_all">Tất cả</string>
+    <string name="community_filter_503020">50/30/20</string>
+    <string name="community_filter_envelope">Phong bì</string>
+    <string name="community_filter_zero">Zero-Based</string>
+    <string name="community_likes">lượt thích</string>
+    <string name="community_popular">🔥 Phổ biến</string>
+    <string name="community_save_post">Lưu chiến thuật</string>
+    <string name="community_like">Thích</string>
+    <string name="community_post_title">Tiêu đề</string>
+    <string name="community_post_content">Mô tả chiến thuật của bạn…</string>
+    <string name="community_post_type">Loại chiến thuật</string>
+    <string name="community_post_submit">Đăng</string>
+    <string name="community_premium_required">Cộng đồng yêu cầu gói Premium</string>
+    <string name="community_offline">Hiển thị bài đăng đã lưu</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_language">Ngôn ngữ</string>
+    <string name="settings_currency">Tiền tệ</string>
+    <string name="settings_dark_mode">Chế độ tối</string>
+    <string name="settings_plan">Gói dịch vụ</string>
+    <string name="settings_upgrade">Nâng cấp gói</string>
+    <string name="settings_export_csv">Xuất dữ liệu (CSV)</string>
+    <string name="settings_about">Về ứng dụng</string>
+    <string name="settings_version">Phiên bản %1$s</string>
+    <string name="lang_english">English</string>
+    <string name="lang_vietnamese">Tiếng Việt</string>
+    <string name="lang_russian">Русский</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">Chọn gói của bạn</string>
+    <string name="paywall_free">Miễn phí</string>
+    <string name="paywall_one_time">Trả một lần</string>
+    <string name="paywall_monthly">Hàng tháng</string>
+    <string name="paywall_free_price">$0</string>
+    <string name="paywall_one_time_price">$4.99</string>
+    <string name="paywall_monthly_price">$1.99/tháng</string>
+    <string name="paywall_free_desc">Tính năng offline cơ bản + quảng cáo</string>
+    <string name="paywall_one_time_desc">Offline đầy đủ, không quảng cáo, mãi mãi</string>
+    <string name="paywall_monthly_desc">Tất cả tính năng + online + cộng đồng</string>
+    <string name="paywall_get_started">Bắt đầu</string>
+    <string name="paywall_buy_now">Mua ngay</string>
+    <string name="paywall_subscribe">Đăng ký</string>
+    <string name="paywall_current_plan">Gói hiện tại</string>
+    <string name="paywall_restore">Khôi phục mua hàng</string>
+
+    <!-- General -->
+    <string name="general_cancel">Huỷ</string>
+    <string name="general_save">Lưu</string>
+    <string name="general_delete">Xoá</string>
+    <string name="general_confirm">Xác nhận</string>
+    <string name="general_loading">Đang tải…</string>
+    <string name="general_error">Đã có lỗi xảy ra</string>
+    <string name="general_retry">Thử lại</string>
+    <string name="general_no_data">Không có dữ liệu</string>
+    <string name="general_offline">Bạn đang ngoại tuyến</string>
+    <string name="onboarding_select_language">Chọn ngôn ngữ của bạn</string>
+    <string name="onboarding_get_started">Bắt đầu</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Thống kê</string>
+    <string name="stats_income_vs_expense">Thu nhập và Chi tiêu</string>
+    <string name="stats_by_category">Theo danh mục</string>
+    <string name="stats_monthly_trend">Xu hướng theo tháng</string>
+    <string name="stats_no_data">Không có dữ liệu trong kỳ này</string>
+
+    <!-- Categories -->
+    <string name="cat_food">Ăn uống</string>
+    <string name="cat_transport">Đi lại</string>
+    <string name="cat_shopping">Mua sắm</string>
+    <string name="cat_health">Sức khoẻ</string>
+    <string name="cat_entertainment">Giải trí</string>
+    <string name="cat_education">Giáo dục</string>
+    <string name="cat_bills">Hoá đơn &amp; Tiện ích</string>
+    <string name="cat_savings">Tiết kiệm</string>
+    <string name="cat_fuel">Xăng xe</string>
+    <string name="cat_salary">Lương</string>
+    <string name="cat_other">Khác</string>
+</resources>

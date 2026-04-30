@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SaveMoney</string>
+
+    <!-- Navigation (4 tabs) -->
+    <string name="nav_home">Home</string>
+    <string name="nav_transactions">Transactions</string>
+    <string name="nav_funds">Funds</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_community">Community</string>
+    <string name="nav_market">Market</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="home_total_balance">Total Balance</string>
+    <string name="home_income">Income</string>
+    <string name="home_expense">Expense</string>
+    <string name="home_this_month">This Month</string>
+    <string name="home_recent_transactions">Recent Transactions</string>
+    <string name="home_see_all">See All</string>
+    <string name="home_no_transactions">No transactions yet</string>
+    <string name="home_add_first">Add your first transaction</string>
+
+    <!-- Transactions -->
+    <string name="transaction_add">Add Transaction</string>
+    <string name="transaction_edit">Edit Transaction</string>
+    <string name="transaction_delete">Delete</string>
+    <string name="transaction_income">Income</string>
+    <string name="transaction_expense">Expense</string>
+    <string name="transaction_amount">Amount</string>
+    <string name="transaction_category">Category</string>
+    <string name="transaction_fund">Fund</string>
+    <string name="transaction_note">Note</string>
+    <string name="transaction_date">Date</string>
+    <string name="transaction_save">Save</string>
+    <string name="transaction_deleted">Transaction deleted</string>
+    <string name="transaction_undo">Undo</string>
+
+    <!-- Funds -->
+    <string name="fund_title">My Funds</string>
+    <string name="fund_add">Create Fund</string>
+    <string name="fund_name">Fund Name</string>
+    <string name="fund_target">Target Amount</string>
+    <string name="fund_current">Current Balance</string>
+    <string name="fund_progress">Progress</string>
+    <string name="fund_wizard_title">Set Up Your Funds</string>
+    <string name="fund_wizard_subtitle">Enter your current total savings to get started</string>
+    <string name="fund_wizard_total">Total Amount You Have</string>
+    <string name="fund_wizard_suggest">Suggested Fund Allocation</string>
+    <string name="fund_wizard_confirm">Create Funds</string>
+    <string name="fund_type_basic">Essential</string>
+    <string name="fund_type_saving">Saving</string>
+    <string name="fund_type_daily">Daily</string>
+    <string name="fund_notify_daily">Daily balance notification</string>
+    <string name="fund_notify_threshold">Alert when balance below</string>
+    <string name="fund_balance_low">Balance low!</string>
+    <string name="fund_salary_setup">Monthly Salary Setup</string>
+    <string name="fund_salary_amount">Monthly Salary</string>
+    <string name="fund_salary_day">Payday (day of month)</string>
+    <string name="fund_allocation_percent">Allocation %</string>
+    <string name="fund_total_100">Total must equal 100%</string>
+
+    <!-- Strategy -->
+    <string name="strategy_title">Saving Strategies</string>
+    <string name="strategy_503020">50/30/20 Rule</string>
+    <string name="strategy_503020_desc" formatted="false">50% needs · 30% wants · 20% savings</string>
+    <string name="strategy_envelope">Envelope Method</string>
+    <string name="strategy_envelope_desc">Allocate cash into labeled envelopes for each category</string>
+    <string name="strategy_zerobased">Zero-Based Budget</string>
+    <string name="strategy_zerobased_desc">Every unit of money has a job until balance = 0</string>
+    <string name="strategy_market_aware">Market-Aware Plan</string>
+    <string name="strategy_market_aware_desc">Adjust your funds based on current market prices</string>
+    <string name="strategy_apply">Apply This Strategy</string>
+    <string name="strategy_your_data">Based on your data</string>
+    <string name="strategy_monthly_income">Monthly Income</string>
+    <string name="strategy_suggested_amount">Suggested amount</string>
+
+    <!-- Market -->
+    <string name="market_title">Market Prices</string>
+    <string name="market_updated">Updated: %1$s</string>
+    <string name="market_offline">Offline mode – showing last update</string>
+    <string name="market_refresh">Refresh</string>
+    <string name="market_fuel">Fuel</string>
+    <string name="market_electricity">Electricity</string>
+    <string name="market_food">Food</string>
+    <string name="market_gas">Gas</string>
+    <string name="market_alert_title">Price Alert</string>
+    <string name="market_alert_desc">%1$s increased by %2$s. Your %3$s fund may need adjustment.</string>
+    <string name="market_apply_suggestion">Apply Suggestion</string>
+    <string name="market_price_up">↑ Up %1$s%%</string>
+    <string name="market_price_down">↓ Down %1$s%%</string>
+    <string name="market_price_same">No change</string>
+
+    <!-- Community -->
+    <string name="community_title">Community</string>
+    <string name="community_feed">Strategy Feed</string>
+    <string name="community_post_new">Share Your Strategy</string>
+    <string name="community_filter_all">All</string>
+    <string name="community_filter_503020">50/30/20</string>
+    <string name="community_filter_envelope">Envelope</string>
+    <string name="community_filter_zero">Zero-Based</string>
+    <string name="community_likes">likes</string>
+    <string name="community_popular">🔥 Popular</string>
+    <string name="community_save_post">Save Strategy</string>
+    <string name="community_like">Like</string>
+    <string name="community_post_title">Title</string>
+    <string name="community_post_content">Describe your strategy…</string>
+    <string name="community_post_type">Strategy Type</string>
+    <string name="community_post_submit">Post</string>
+    <string name="community_premium_required">Community requires a Premium plan</string>
+    <string name="community_offline">Showing cached posts</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_currency">Currency</string>
+    <string name="settings_dark_mode">Dark Mode</string>
+    <string name="settings_plan">My Plan</string>
+    <string name="settings_upgrade">Upgrade Plan</string>
+    <string name="settings_export_csv">Export Data (CSV)</string>
+    <string name="settings_about">About SaveMoney</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="lang_english">English</string>
+    <string name="lang_vietnamese">Tiếng Việt</string>
+    <string name="lang_russian">Русский</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">Choose Your Plan</string>
+    <string name="paywall_free">Free</string>
+    <string name="paywall_one_time">Lifetime</string>
+    <string name="paywall_monthly">Monthly</string>
+    <string name="paywall_free_price">$0</string>
+    <string name="paywall_one_time_price">$4.99</string>
+    <string name="paywall_monthly_price">$1.99/mo</string>
+    <string name="paywall_free_desc">Basic offline features + ads</string>
+    <string name="paywall_one_time_desc">Full offline, no ads, forever</string>
+    <string name="paywall_monthly_desc">Everything + online features + community</string>
+    <string name="paywall_get_started">Get Started</string>
+    <string name="paywall_buy_now">Buy Now</string>
+    <string name="paywall_subscribe">Subscribe</string>
+    <string name="paywall_current_plan">Current Plan</string>
+    <string name="paywall_restore">Restore Purchase</string>
+
+    <!-- General -->
+    <string name="general_cancel">Cancel</string>
+    <string name="general_save">Save</string>
+    <string name="general_delete">Delete</string>
+    <string name="general_confirm">Confirm</string>
+    <string name="general_loading">Loading…</string>
+    <string name="general_error">Something went wrong</string>
+    <string name="general_retry">Retry</string>
+    <string name="general_no_data">No data available</string>
+    <string name="general_offline">You are offline</string>
+    <string name="onboarding_select_language">Choose your language</string>
+    <string name="onboarding_get_started">Get Started</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Statistics</string>
+    <string name="stats_income_vs_expense">Income vs Expense</string>
+    <string name="stats_by_category">By Category</string>
+    <string name="stats_monthly_trend">Monthly Trend</string>
+    <string name="stats_no_data">No data for this period</string>
+
+    <!-- Categories -->
+    <string name="cat_food">Food &amp; Drink</string>
+    <string name="cat_transport">Transport</string>
+    <string name="cat_shopping">Shopping</string>
+    <string name="cat_health">Health</string>
+    <string name="cat_entertainment">Entertainment</string>
+    <string name="cat_education">Education</string>
+    <string name="cat_bills">Bills &amp; Utilities</string>
+    <string name="cat_savings">Savings</string>
+    <string name="cat_fuel">Fuel</string>
+    <string name="cat_salary">Salary</string>
+    <string name="cat_other">Other</string>
+</resources>

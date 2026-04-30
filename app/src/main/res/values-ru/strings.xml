@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SaveMoney</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Главная</string>
+    <string name="nav_transactions">Операции</string>
+    <string name="nav_funds">Фонды</string>
+    <string name="nav_community">Сообщество</string>
+    <string name="nav_market">Рынок</string>
+    <string name="nav_settings">Настройки</string>
+
+    <!-- Home -->
+    <string name="home_total_balance">Общий баланс</string>
+    <string name="home_income">Доход</string>
+    <string name="home_expense">Расход</string>
+    <string name="home_this_month">Этот месяц</string>
+    <string name="home_recent_transactions">Последние операции</string>
+    <string name="home_see_all">Смотреть все</string>
+    <string name="home_no_transactions">Нет операций</string>
+    <string name="home_add_first">Добавьте первую операцию</string>
+
+    <!-- Transactions -->
+    <string name="transaction_add">Добавить операцию</string>
+    <string name="transaction_edit">Редактировать</string>
+    <string name="transaction_delete">Удалить</string>
+    <string name="transaction_income">Доход</string>
+    <string name="transaction_expense">Расход</string>
+    <string name="transaction_amount">Сумма</string>
+    <string name="transaction_category">Категория</string>
+    <string name="transaction_fund">Фонд</string>
+    <string name="transaction_note">Заметка</string>
+    <string name="transaction_date">Дата</string>
+    <string name="transaction_save">Сохранить</string>
+    <string name="transaction_deleted">Операция удалена</string>
+    <string name="transaction_undo">Отменить</string>
+
+    <!-- Funds -->
+    <string name="fund_title">Мои фонды</string>
+    <string name="fund_add">Создать фонд</string>
+    <string name="fund_name">Название фонда</string>
+    <string name="fund_target">Целевая сумма</string>
+    <string name="fund_current">Текущий баланс</string>
+    <string name="fund_progress">Прогресс</string>
+    <string name="fund_wizard_title">Настройка фондов</string>
+    <string name="fund_wizard_subtitle">Введите общую сумму для начала</string>
+    <string name="fund_wizard_total">Ваша общая сумма</string>
+    <string name="fund_wizard_suggest">Предложение по распределению</string>
+    <string name="fund_wizard_confirm">Создать фонды</string>
+    <string name="fund_type_basic">Основной</string>
+    <string name="fund_type_saving">Сбережения</string>
+    <string name="fund_type_daily">Ежедневный</string>
+    <string name="fund_notify_daily">Ежедневное уведомление</string>
+    <string name="fund_notify_threshold">Оповещение при балансе ниже</string>
+    <string name="fund_balance_low">Баланс низкий!</string>
+    <string name="fund_salary_setup">Настройка зарплаты</string>
+    <string name="fund_salary_amount">Сумма зарплаты</string>
+    <string name="fund_salary_day">День зарплаты (день месяца)</string>
+    <string name="fund_allocation_percent">% распределения</string>
+    <string name="fund_total_100">Сумма должна быть 100%</string>
+
+    <!-- Strategy -->
+    <string name="strategy_title">Стратегии экономии</string>
+    <string name="strategy_503020">Правило 50/30/20</string>
+    <string name="strategy_503020_desc" formatted="false">50% нужды · 30% желания · 20% сбережения</string>
+    <string name="strategy_envelope">Метод конверта</string>
+    <string name="strategy_envelope_desc">Распределяйте наличные по конвертам для каждой категории</string>
+    <string name="strategy_zerobased">Бюджет с нулевой базой</string>
+    <string name="strategy_zerobased_desc">Каждый рубль имеет назначение, пока баланс = 0</string>
+    <string name="strategy_market_aware">План по рынку</string>
+    <string name="strategy_market_aware_desc">Корректируйте фонды на основе текущих рыночных цен</string>
+    <string name="strategy_apply">Применить стратегию</string>
+    <string name="strategy_your_data">На основе ваших данных</string>
+    <string name="strategy_monthly_income">Ежемесячный доход</string>
+    <string name="strategy_suggested_amount">Рекомендуемая сумма</string>
+
+    <!-- Market -->
+    <string name="market_title">Рыночные цены</string>
+    <string name="market_updated">Обновлено: %1$s</string>
+    <string name="market_offline">Офлайн – показаны последние данные</string>
+    <string name="market_refresh">Обновить</string>
+    <string name="market_fuel">Топливо</string>
+    <string name="market_electricity">Электричество</string>
+    <string name="market_food">Продукты</string>
+    <string name="market_gas">Газ</string>
+    <string name="market_alert_title">Оповещение о цене</string>
+    <string name="market_alert_desc">%1$s выросло на %2$s. Фонд %3$s может нуждаться в корректировке.</string>
+    <string name="market_apply_suggestion">Применить предложение</string>
+    <string name="market_price_up">↑ +%1$s%%</string>
+    <string name="market_price_down">↓ -%1$s%%</string>
+    <string name="market_price_same">Без изменений</string>
+
+    <!-- Community -->
+    <string name="community_title">Сообщество</string>
+    <string name="community_feed">Лента стратегий</string>
+    <string name="community_post_new">Поделиться стратегией</string>
+    <string name="community_filter_all">Все</string>
+    <string name="community_filter_503020">50/30/20</string>
+    <string name="community_filter_envelope">Конверт</string>
+    <string name="community_filter_zero">Нулевая база</string>
+    <string name="community_likes">лайков</string>
+    <string name="community_popular">🔥 Популярное</string>
+    <string name="community_save_post">Сохранить стратегию</string>
+    <string name="community_like">Нравится</string>
+    <string name="community_post_title">Заголовок</string>
+    <string name="community_post_content">Опишите вашу стратегию…</string>
+    <string name="community_post_type">Тип стратегии</string>
+    <string name="community_post_submit">Опубликовать</string>
+    <string name="community_premium_required">Сообщество требует Premium</string>
+    <string name="community_offline">Показ кэшированных записей</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_language">Язык</string>
+    <string name="settings_currency">Валюта</string>
+    <string name="settings_dark_mode">Тёмная тема</string>
+    <string name="settings_plan">Мой тариф</string>
+    <string name="settings_upgrade">Улучшить тариф</string>
+    <string name="settings_export_csv">Экспорт данных (CSV)</string>
+    <string name="settings_about">О приложении</string>
+    <string name="settings_version">Версия %1$s</string>
+    <string name="lang_english">English</string>
+    <string name="lang_vietnamese">Tiếng Việt</string>
+    <string name="lang_russian">Русский</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">Выберите план</string>
+    <string name="paywall_free">Бесплатно</string>
+    <string name="paywall_one_time">Единоразово</string>
+    <string name="paywall_monthly">Ежемесячно</string>
+    <string name="paywall_free_price">$0</string>
+    <string name="paywall_one_time_price">$4.99</string>
+    <string name="paywall_monthly_price">$1.99/мес</string>
+    <string name="paywall_free_desc">Базовые функции офлайн + реклама</string>
+    <string name="paywall_one_time_desc">Полный офлайн, без рекламы, навсегда</string>
+    <string name="paywall_monthly_desc">Всё + онлайн-функции + сообщество</string>
+    <string name="paywall_get_started">Начать</string>
+    <string name="paywall_buy_now">Купить</string>
+    <string name="paywall_subscribe">Подписаться</string>
+    <string name="paywall_current_plan">Текущий план</string>
+    <string name="paywall_restore">Восстановить покупки</string>
+
+    <!-- General -->
+    <string name="general_cancel">Отмена</string>
+    <string name="general_save">Сохранить</string>
+    <string name="general_delete">Удалить</string>
+    <string name="general_confirm">Подтвердить</string>
+    <string name="general_loading">Загрузка…</string>
+    <string name="general_error">Произошла ошибка</string>
+    <string name="general_retry">Повторить</string>
+    <string name="general_no_data">Нет данных</string>
+    <string name="general_offline">Вы не в сети</string>
+    <string name="onboarding_select_language">Выберите язык</string>
+    <string name="onboarding_get_started">Начать</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Статистика</string>
+    <string name="stats_income_vs_expense">Доходы и Расходы</string>
+    <string name="stats_by_category">По категориям</string>
+    <string name="stats_monthly_trend">Тренд по месяцам</string>
+    <string name="stats_no_data">Нет данных за этот период</string>
+
+    <!-- Categories -->
+    <string name="cat_food">Еда и напитки</string>
+    <string name="cat_transport">Транспорт</string>
+    <string name="cat_shopping">Покупки</string>
+    <string name="cat_health">Здоровье</string>
+    <string name="cat_entertainment">Развлечения</string>
+    <string name="cat_education">Образование</string>
+    <string name="cat_bills">Счета и коммуналка</string>
+    <string name="cat_savings">Сбережения</string>
+    <string name="cat_fuel">Топливо</string>
+    <string name="cat_salary">Зарплата</string>
+    <string name="cat_other">Прочее</string>
+</resources>

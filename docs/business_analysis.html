@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phân Tích Nghiệp Vụ – SaveMoney</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+      --primary: #6C63FF;
+      --teal: #00BCD4;
+      --accent: #FF6B6B;
+      --dark: #1A1A2E;
+      --surface: #16213E;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+      font-size: 10.5pt;
+      color: var(--text);
+      background: #f9fafb;
+      line-height: 1.7;
+    }
+
+    /* ── Cover Page ── */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
+      color: white;
+      padding: 60px 40px;
+      page-break-after: always;
+    }
+    .cover-logo {
+      font-size: 72px;
+      margin-bottom: 24px;
+    }
+    .cover h1 {
+      font-size: 36pt;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(90deg, #6C63FF, #00BCD4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+    .cover .subtitle {
+      font-size: 16pt;
+      color: rgba(255,255,255,0.7);
+      font-weight: 300;
+      margin-bottom: 48px;
+    }
+    .cover-meta {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .cover-meta-item {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 16px 24px;
+      min-width: 160px;
+    }
+    .cover-meta-item .label {
+      font-size: 8pt;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .cover-meta-item .value {
+      font-size: 13pt;
+      font-weight: 600;
+      color: #00BCD4;
+    }
+    .cover-divider {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, #6C63FF, #00BCD4);
+      border-radius: 2px;
+      margin: 32px auto;
+    }
+
+    /* ── Main Content ── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 50px;
+      background: white;
+      min-height: 100vh;
+    }
+
+    /* ── Section Headers ── */
+    .section-number {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: white;
+      font-size: 8pt;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: 18pt;
+      font-weight: 800;
+      color: var(--dark);
+      margin-top: 48px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 .icon { font-style: normal; }
+    h3 {
+      font-size: 13pt;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 28px;
+      margin-bottom: 10px;
+    }
+    h4 {
+      font-size: 11pt;
+      font-weight: 600;
+      color: var(--dark);
+      margin-top: 18px;
+      margin-bottom: 8px;
+    }
+    p { margin-bottom: 10px; }
+
+    /* ── Cards ── */
+    .card {
+      background: linear-gradient(135deg, #f8f9ff, #f0f4ff);
+      border: 1px solid #e0e7ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 16px 0;
+    }
+    .card.teal  { border-left-color: var(--teal);   background: linear-gradient(135deg, #f0fdff,#e0f7fa); border-color: #b2ebf2; }
+    .card.green { border-left-color: var(--green);  background: linear-gradient(135deg, #f0fdf4,#dcfce7); border-color: #bbf7d0; }
+    .card.amber { border-left-color: var(--amber);  background: linear-gradient(135deg, #fffbeb,#fef3c7); border-color: #fde68a; }
+    .card.red   { border-left-color: var(--accent); background: linear-gradient(135deg, #fff5f5,#fee2e2); border-color: #fecaca; }
+
+    /* ── Formula Box ── */
+    .formula {
+      background: #1A1A2E;
+      color: #00BCD4;
+      font-family: 'Courier New', monospace;
+      font-size: 11pt;
+      font-weight: 600;
+      padding: 20px 28px;
+      border-radius: 12px;
+      margin: 16px 0;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Tables ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 9.5pt;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    thead th {
+      background: linear-gradient(135deg, var(--dark), #0F3460);
+      color: white;
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    tbody tr:nth-child(even) { background: #f8f9ff; }
+    tbody tr:nth-child(odd)  { background: #ffffff; }
+    tbody tr:hover { background: #f0f4ff; }
+    td { padding: 10px 16px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+
+    /* ── Status Badges ── */
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 8pt;
+      font-weight: 600;
+    }
+    .badge-done  { background: #dcfce7; color: #15803d; }
+    .badge-stub  { background: #fef3c7; color: #b45309; }
+    .badge-wip   { background: #e0f2fe; color: #0369a1; }
+
+    /* ── Flow Diagram (custom) ── */
+    .flow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0;
+      padding: 16px 20px;
+      background: #f8f9ff;
+      border-radius: 12px;
+      border: 1px solid #e0e7ff;
+    }
+    .flow-step {
+      background: white;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 9pt;
+      white-space: nowrap;
+    }
+    .flow-arrow {
+      color: var(--primary);
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .flow-step.teal { border-color: var(--teal); color: var(--teal); }
+    .flow-step.green { border-color: var(--green); color: #15803d; }
+
+    /* ── Architecture Box ── */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .arch-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .arch-box-header {
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 9.5pt;
+      color: white;
+    }
+    .arch-box-header.purple { background: var(--primary); }
+    .arch-box-header.teal   { background: #009ab5; }
+    .arch-box-header.dark   { background: var(--dark); }
+    .arch-box-header.orange { background: #ea580c; }
+    .arch-box ul { padding: 12px 16px; list-style: none; }
+    .arch-box ul li { padding: 4px 0; font-size: 9.5pt; color: #374151; }
+    .arch-box ul li::before { content: "◆ "; color: var(--primary); font-size: 8pt; }
+
+    /* ── Code Block ── */
+    .code-block {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      font-family: 'Courier New', monospace;
+      font-size: 9.5pt;
+      padding: 20px 24px;
+      border-radius: 12px;
+      margin: 12px 0;
+      line-height: 1.8;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .code-block .kw  { color: #cba6f7; }
+    .code-block .str { color: #a6e3a1; }
+    .code-block .cmt { color: #6c7086; }
+    .code-block .num { color: #fab387; }
+
+    /* ── Module Cards Grid ── */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .module-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: box-shadow 0.2s;
+    }
+    .module-card-icon { font-size: 28px; margin-bottom: 8px; }
+    .module-card h4 { margin-top: 0; color: var(--dark); font-size: 11pt; }
+    .module-card p { font-size: 9pt; color: var(--muted); margin: 0; }
+
+    /* ── Page Breaks ── */
+    @media print {
+      body { background: white; }
+      .cover { page-break-after: always; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .page-break { page-break-before: always; }
+      h2 { page-break-after: avoid; }
+      table { page-break-inside: avoid; }
+      .card { page-break-inside: avoid; }
+      a { text-decoration: none; color: inherit; }
+      @page { margin: 18mm 15mm; }
+    }
+
+    /* ── Print hint ── */
+    .print-hint {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: var(--primary);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 9pt;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(108,99,255,0.4);
+      z-index: 1000;
+    }
+    .print-hint:hover { background: #5855d6; }
+    @media print { .print-hint { display: none; } }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 60px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 8.5pt;
+    }
+
+    ul.checklist { list-style: none; padding-left: 0; }
+    ul.checklist li { padding: 3px 0; }
+    ul.checklist li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+    ul.checklist li.warn::before { content: "⚠ "; color: var(--amber); }
+
+    ul.plain { padding-left: 20px; }
+    ul.plain li { padding: 3px 0; }
+
+    .tag {
+      display: inline-block;
+      background: #ede9fe;
+      color: #6d28d9;
+      border-radius: 6px;
+      padding: 1px 8px;
+      font-size: 8pt;
+      font-weight: 600;
+      margin: 2px;
+    }
+    .tag.teal { background: #e0f7fa; color: #006064; }
+    .tag.green { background: #dcfce7; color: #15803d; }
+    .tag.amber { background: #fef3c7; color: #92400e; }
+  </style>
+</head>
+<body>
+
+<button class="print-hint" onclick="window.print()">🖨️ In / Save as PDF</button>
+
+<!-- ════════════════════════════════════════════════════
+     COVER PAGE
+═══════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-logo">💰</div>
+  <h1>SaveMoney</h1>
+  <p class="subtitle">Tài liệu Phân Tích Nghiệp Vụ Ứng Dụng</p>
+  <div class="cover-divider"></div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="label">Nền tảng</div>
+      <div class="value">Android</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="label">Ngôn ngữ</div>
+      <div class="value">Kotlin</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="label">UI Framework</div>
+      <div class="value">Jetpack Compose</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="label">Ngày xuất</div>
+      <div class="value">30/03/2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     MAIN CONTENT
+═══════════════════════════════════════════════════════ -->
+<div class="container">
+
+  <!-- 1. TỔNG QUAN -->
+  <div class="section-number">PHẦN 1</div>
+  <h2><span class="icon">🎯</span> Tổng Quan Sản Phẩm</h2>
+
+  <p><strong>SaveMoney</strong> là ứng dụng quản lý tài chính cá nhân dành cho thị trường Việt Nam. Ứng dụng giúp người dùng kiểm soát thu chi, xây dựng thói quen tiết kiệm thông qua hệ thống phân bổ thu nhập bằng các "quỹ" (fund).</p>
+
+  <div class="module-grid">
+    <div class="module-card">
+      <div class="module-card-icon">🏦</div>
+      <h4>Quản lý Quỹ</h4>
+      <p>Phân bổ thu nhập theo % vào các quỹ phân cấp 2 tầng</p>
+    </div>
+    <div class="module-card">
+      <div class="module-card-icon">📋</div>
+      <h4>Giao Dịch</h4>
+      <p>Ghi nhận thu/chi hàng ngày theo danh mục</p>
+    </div>
+    <div class="module-card">
+      <div class="module-card-icon">📈</div>
+      <h4>Thống Kê</h4>
+      <p>Báo cáo thu chi theo tháng/quý/năm</p>
+    </div>
+    <div class="module-card">
+      <div class="module-card-icon">🌐</div>
+      <h4>Cộng Đồng</h4>
+      <p>Chia sẻ chiến thuật tiết kiệm với cộng đồng</p>
+    </div>
+    <div class="module-card">
+      <div class="module-card-icon">🛒</div>
+      <h4>Giá Thị Trường</h4>
+      <p>Cập nhật giá xăng, điện, gas, thực phẩm</p>
+    </div>
+    <div class="module-card">
+      <div class="module-card-icon">⚙️</div>
+      <h4>Cài Đặt</h4>
+      <p>Đa ngôn ngữ, đa tiền tệ, gói đăng ký</p>
+    </div>
+  </div>
+
+  <!-- 2. KIẾN TRÚC -->
+  <div class="section-number">PHẦN 2</div>
+  <h2><span class="icon">🏗️</span> Kiến Trúc Kỹ Thuật</h2>
+
+  <h3>Mô hình tổng thể</h3>
+  <p>Ứng dụng tuân theo kiến trúc <strong>Single-Activity · MVVM · Clean Architecture</strong>:</p>
+
+  <div class="arch-grid">
+    <div class="arch-box">
+      <div class="arch-box-header purple">🎨 UI Layer (Jetpack Compose)</div>
+      <ul>
+        <li>MainActivity (Single Activity)</li>
+        <li>AppNavGraph – Compose Navigation</li>
+        <li>BottomNavBar – 4 tab: Home, Transactions, Funds, Explore</li>
+        <li>18 màn hình Composable</li>
+      </ul>
+    </div>
+    <div class="arch-box">
+      <div class="arch-box-header teal">⚡ ViewModel Layer (Hilt DI)</div>
+      <ul>
+        <li>HomeViewModel</li>
+        <li>FundsViewModel</li>
+        <li>TransactionViewModel</li>
+        <li>SettingsViewModel, StatisticsViewModel...</li>
+      </ul>
+    </div>
+    <div class="arch-box">
+      <div class="arch-box-header dark">🗄️ Local Data (Room DB v2)</div>
+      <ul>
+        <li>transactions – thu chi</li>
+        <li>funds – quỹ tiền</li>
+        <li>categories – danh mục</li>
+        <li>salary_config – cấu hình lương</li>
+        <li>market_prices – giá thị trường</li>
+        <li>community_posts – bài cộng đồng</li>
+      </ul>
+    </div>
+    <div class="arch-box">
+      <div class="arch-box-header orange">☁️ Remote + Preferences</div>
+      <ul>
+        <li>CommunityApi (Retrofit)</li>
+        <li>MarketPriceApi (Retrofit)</li>
+        <li>AppPreferences (DataStore)</li>
+        <li>WorkManager Background Jobs</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Luồng điều hướng người dùng</h3>
+  <div class="flow">
+    <div class="flow-step">Mở App</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Onboarding<br><small>(chọn ngôn ngữ)</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Initial Balance<br><small>(nhập số dư)</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step teal">🏠 Home<br><small>(màn hình chính)</small></div>
+  </div>
+  <p style="margin-top:0; font-size:9pt; color:var(--muted);">* Nếu đã hoàn thành onboarding, app khởi động thẳng vào Home.</p>
+
+  <!-- 3. MÔ HÌNH DỮ LIỆU -->
+  <div class="section-number page-break">PHẦN 3</div>
+  <h2><span class="icon">🗃️</span> Mô Hình Dữ Liệu</h2>
+
+  <h3>Bảng <code>funds</code> – Quỹ tiền</h3>
+  <table>
+    <thead><tr><th>Trường</th><th>Kiểu</th><th>Mô tả</th></tr></thead>
+    <tbody>
+      <tr><td><strong>id</strong></td><td>Long (PK)</td><td>ID tự tăng</td></tr>
+      <tr><td>name</td><td>String</td><td>Tên quỹ (VD: Nhu cầu thiết yếu)</td></tr>
+      <tr><td>icon</td><td>String</td><td>Emoji icon (VD: 🏠)</td></tr>
+      <tr><td>color</td><td>String</td><td>Màu hex (VD: #2196F3)</td></tr>
+      <tr><td>targetAmount</td><td>Double</td><td>Mục tiêu số dư cần đạt</td></tr>
+      <tr><td>currentAmount</td><td>Double</td><td>Số dư hiện tại</td></tr>
+      <tr><td>fundType</td><td>String</td><td><span class="tag">BASIC</span> <span class="tag">SAVING</span> <span class="tag">DAILY</span></td></tr>
+      <tr><td>allocationPercent</td><td>Float</td><td>% phân bổ từ thu nhập</td></tr>
+      <tr><td><strong>parentId</strong></td><td>Long? (FK)</td><td>null = quỹ gốc; có giá trị = quỹ con</td></tr>
+      <tr><td>notifyDailyBalance</td><td>Boolean</td><td>Bật thông báo số dư hàng ngày</td></tr>
+      <tr><td>notifyThreshold</td><td>Double</td><td>Ngưỡng cảnh báo số dư</td></tr>
+      <tr><td>deadline</td><td>Long?</td><td>Hạn chót tiết kiệm (nullable)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Bảng <code>transactions</code> – Giao dịch</h3>
+  <table>
+    <thead><tr><th>Trường</th><th>Kiểu</th><th>Mô tả</th></tr></thead>
+    <tbody>
+      <tr><td><strong>id</strong></td><td>Long (PK)</td><td>ID tự tăng</td></tr>
+      <tr><td>amount</td><td>Double</td><td>Số tiền giao dịch</td></tr>
+      <tr><td>type</td><td>String</td><td><span class="tag green">INCOME</span> <span class="tag">EXPENSE</span></td></tr>
+      <tr><td>categoryId</td><td>Long (FK)</td><td>Liên kết bảng categories (bắt buộc)</td></tr>
+      <tr><td>fundId</td><td>Long? (FK)</td><td>Liên kết quỹ (tùy chọn)</td></tr>
+      <tr><td>note</td><td>String</td><td>Ghi chú tự do</td></tr>
+      <tr><td>date</td><td>Long</td><td>Thời điểm giao dịch (ms timestamp)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Bảng <code>categories</code> – Danh mục</h3>
+  <table>
+    <thead><tr><th>Trường</th><th>Mô tả</th></tr></thead>
+    <tbody>
+      <tr><td>name / icon / color</td><td>Tên, emoji, màu hiển thị</td></tr>
+      <tr><td>type</td><td><span class="tag green">INCOME</span> <span class="tag">EXPENSE</span> <span class="tag teal">BOTH</span></td></tr>
+      <tr><td>isDefault</td><td>Danh mục hệ thống (không được xóa)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Bảng <code>salary_config</code> – Cấu hình lương</h3>
+  <table>
+    <thead><tr><th>Trường</th><th>Mô tả</th></tr></thead>
+    <tbody>
+      <tr><td>amount</td><td>Số tiền lương hàng tháng</td></tr>
+      <tr><td>dayOfMonth</td><td>Ngày trong tháng nhận lương (1–31)</td></tr>
+      <tr><td>lastAllocatedMonth</td><td>Tháng gần nhất đã phân bổ (định dạng YYYY-MM)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Quan hệ giữa các bảng</h3>
+  <div class="card">
+    <ul class="plain">
+      <li><strong>funds ↔ funds</strong>: Quan hệ tự tham chiếu qua <code>parentId</code> (quỹ con → quỹ cha)</li>
+      <li><strong>transactions → categories</strong>: Mỗi giao dịch thuộc đúng 1 danh mục (bắt buộc)</li>
+      <li><strong>transactions → funds</strong>: Giao dịch có thể liên kết với quỹ (tùy chọn)</li>
+    </ul>
+  </div>
+
+  <!-- 4. PHÂN TÍCH MODULES -->
+  <div class="section-number page-break">PHẦN 4</div>
+  <h2><span class="icon">📦</span> Phân Tích Chi Tiết Từng Module</h2>
+
+  <!-- 4.1 Funds -->
+  <h3>4.1 Module Quản Lý Quỹ (Funds)</h3>
+  <p>Module cốt lõi của ứng dụng. Cho phép người dùng chia thu nhập thành các "túi tiền" riêng biệt với tỷ lệ phân bổ cụ thể.</p>
+
+  <h4>Cấu trúc phân cấp 2 tầng:</h4>
+  <div class="code-block"><span class="kw">Quỹ Gốc</span>  (parentId = null)          → Tổng % phải = <span class="num">100%</span>
+  └── <span class="kw">Quỹ Con</span>  (parentId = fundId)  → Tổng % con = % quỹ cha</div>
+
+  <h4>Các tính năng chính:</h4>
+  <ul class="checklist">
+    <li>Tạo quỹ mới qua Fund Wizard (chọn Quỹ Gốc hoặc Quỹ Con)</li>
+    <li>Chỉnh sửa tên, icon, % phân bổ từng quỹ</li>
+    <li>Allocation Visualizer – Progress bar hiển thị tổng % (xanh=100%, vàng&lt;100%, đỏ&gt;100%)</li>
+    <li>Validation 2 cấp: quỹ gốc = 100%; quỹ con = % quỹ cha</li>
+    <li>Thông báo hàng ngày khi số dư dưới ngưỡng cảnh báo</li>
+    <li>Xóa quỹ với xác nhận (có cảnh báo không thể hoàn tác)</li>
+    <li class="warn">Fund Detail – Màn hình chi tiết (chưa hoàn chỉnh – stub)</li>
+    <li class="warn">Salary Setup – Cài đặt lương (chưa hoàn chỉnh – stub)</li>
+  </ul>
+
+  <div class="card amber">
+    <strong>⚠ Business Rule quan trọng:</strong><br>
+    Khi lưu thay đổi %, app kiểm tra <code>|sum - 100| &lt;= 0.1f</code> để chấp nhận sai số làm tròn floating point. Nếu vượt ngưỡng, nút "Lưu" bị disable và hiển thị thông báo lỗi.
+  </div>
+
+  <!-- 4.2 Transactions -->
+  <h3>4.2 Module Giao Dịch (Transactions)</h3>
+  <table>
+    <thead><tr><th>Loại</th><th>Ký hiệu</th><th>Tác động số dư</th></tr></thead>
+    <tbody>
+      <tr><td>Thu nhập</td><td><span class="tag green">INCOME</span></td><td>Cộng vào số dư</td></tr>
+      <tr><td>Chi tiêu</td><td><span class="tag">EXPENSE</span></td><td>Trừ khỏi số dư</td></tr>
+    </tbody>
+  </table>
+  <ul class="checklist">
+    <li>Thêm giao dịch mới (màn hình Add Transaction)</li>
+    <li>Sửa giao dịch hiện có (màn hình Edit Transaction/{id})</li>
+    <li>Xóa giao dịch</li>
+    <li>5 giao dịch gần nhất hiển thị ngay trên Home Dashboard</li>
+    <li>Lọc giao dịch theo khoảng thời gian (dùng ở Thống kê)</li>
+  </ul>
+
+  <!-- 4.3 Statistics -->
+  <h3>4.3 Module Thống Kê (Statistics)</h3>
+  <div class="card amber">
+    <strong>⚠ Đang phát triển.</strong> Module hỗ trợ query tổng thu nhập/chi tiêu theo khoảng thời gian (tháng/quý/năm). Giao diện chưa hoàn chỉnh.
+  </div>
+
+  <!-- 4.4 Community -->
+  <h3>4.4 Module Cộng Đồng (Community)</h3>
+  <p>Cho phép người dùng chia sẻ và học hỏi các chiến thuật tiết kiệm. Hoạt động theo mô hình <strong>Offline-First</strong>:</p>
+
+  <div class="flow" style="flex-direction: column; align-items:flex-start; gap:6px;">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="flow-step">Remote API</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step teal">refreshPosts()</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step green">Room DB (cache)</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step teal">UI (Flow reactive)</div>
+    </div>
+  </div>
+
+  <h4>Chiến thuật hỗ trợ:</h4>
+  <table>
+    <thead><tr><th>strategyType</th><th>Tên</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag">50_30_20</span></td><td>Quy tắc 50/30/20</td></tr>
+      <tr><td><span class="tag">ENVELOPE</span></td><td>Phương pháp phong bì</td></tr>
+      <tr><td><span class="tag">ZERO_BASED</span></td><td>Ngân sách zero-based</td></tr>
+      <tr><td><span class="tag">OTHER</span></td><td>Khác</td></tr>
+    </tbody>
+  </table>
+  <ul class="checklist">
+    <li>Xem danh sách bài đăng, lọc theo chiến thuật</li>
+    <li>Like bài đăng (sync server + cập nhật local)</li>
+    <li>Lưu bài đăng (local-only)</li>
+    <li>Tạo bài đăng mới (đẩy lên server + cache local)</li>
+    <li>Một số tính năng bị khóa Paywall</li>
+  </ul>
+
+  <!-- 4.5 Market -->
+  <h3>4.5 Module Giá Thị Trường (Market)</h3>
+  <table>
+    <thead><tr><th>itemType</th><th>Ví dụ</th><th>Đơn vị</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag">FUEL</span></td><td>Xăng RON 95, E5 RON 92</td><td>₫/lít</td></tr>
+      <tr><td><span class="tag teal">ELECTRICITY</span></td><td>Điện 0–50 kWh, 51–100 kWh</td><td>₫/kWh</td></tr>
+      <tr><td><span class="tag amber">GAS</span></td><td>Gas bình 12kg</td><td>₫/bình</td></tr>
+      <tr><td><span class="tag green">FOOD</span></td><td>Gạo tẻ thường</td><td>₫/kg</td></tr>
+    </tbody>
+  </table>
+  <div class="card green">
+    <strong>✓ Offline Fallback:</strong> Khi không có mạng, app tự động dùng 6 mặt hàng mock data mặc định (xăng RON 95, E5, điện 2 bậc, gas, gạo).
+  </div>
+
+  <!-- 4.6 Settings -->
+  <h3>4.6 Module Cài Đặt (Settings)</h3>
+  <table>
+    <thead><tr><th>Nhóm</th><th>Thuộc tính</th><th>Giá trị</th></tr></thead>
+    <tbody>
+      <tr><td>Ngôn ngữ</td><td>language</td><td><span class="tag">vi</span> <span class="tag">en</span> <span class="tag">ru</span></td></tr>
+      <tr><td>Tiền tệ</td><td>currency</td><td><span class="tag">VND</span> <span class="tag">USD</span> <span class="tag">EUR</span> <span class="tag">RUB</span></td></tr>
+      <tr><td>Giao diện</td><td>darkMode</td><td>true / false</td></tr>
+      <tr><td>Số dư</td><td>initialBalance</td><td>Double (khai báo lần đầu)</td></tr>
+      <tr><td>Thu nhập</td><td>monthlyIncome + ngày / giờ</td><td>Lịch cộng tự động</td></tr>
+      <tr><td>Gói dịch vụ</td><td>license</td><td><span class="tag green">FREE</span> <span class="tag teal">ONE_TIME</span> <span class="tag amber">MONTHLY</span></td></tr>
+    </tbody>
+  </table>
+  <p>Thay đổi ngôn ngữ kích hoạt <code>MainActivity.recreate()</code> để reload toàn bộ string resources ngay lập tức.</p>
+
+  <!-- 5. CÔNG THỨC TÀI CHÍNH -->
+  <div class="section-number page-break">PHẦN 5</div>
+  <h2><span class="icon">🔢</span> Công Thức Tài Chính Cốt Lõi</h2>
+
+  <div class="formula">totalBalance = initialBalance + Σ(fund.currentAmount) + monthIncome − monthExpense</div>
+
+  <table>
+    <thead><tr><th>Thành phần</th><th>Nguồn dữ liệu</th><th>Mô tả</th></tr></thead>
+    <tbody>
+      <tr><td><strong>initialBalance</strong></td><td>DataStore</td><td>Số tiền user khai báo lần đầu</td></tr>
+      <tr><td><strong>Σ(fund.currentAmount)</strong></td><td>Room – SQL SUM</td><td>Tổng tiền trong tất cả quỹ</td></tr>
+      <tr><td><strong>monthIncome</strong></td><td>Room – query theo tháng</td><td>Tổng giao dịch INCOME tháng hiện tại</td></tr>
+      <tr><td><strong>monthExpense</strong></td><td>Room – query theo tháng</td><td>Tổng giao dịch EXPENSE tháng hiện tại</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 6. TÍNH NĂNG NỀN -->
+  <h2><span class="icon">⚙️</span> Tính Năng Nền Tảng (Background Jobs)</h2>
+
+  <h3>DailyBalanceWorker</h3>
+  <p>Chạy mỗi ngày lúc 8:00 sáng. Thực hiện 2 nhiệm vụ:</p>
+
+  <h4>① Tự động cộng lương hàng tháng</h4>
+  <div class="card green">
+    <strong>Điều kiện để cộng lương:</strong>
+    <ul class="plain" style="margin-top:8px">
+      <li>monthlyIncomeOn == true</li>
+      <li>income &gt; 0</li>
+      <li>Ngày hiện tại ≥ ngày lương đã cài</li>
+      <li>Giờ hiện tại ≥ giờ lương đã cài</li>
+      <li>lastCreditedMonth ≠ "YYYY-M" của tháng hiện tại (guard chống double-credit)</li>
+    </ul>
+  </div>
+
+  <h4>② Gửi push notification số dư quỹ</h4>
+  <p>Với mỗi quỹ đang bật <code>notifyDailyBalance = true</code>:</p>
+  <ul class="plain">
+    <li>Nếu <code>currentAmount &lt; notifyThreshold</code>: Cảnh báo ⚠️ số dư thấp</li>
+    <li>Ngược lại: Thông báo ℹ️ số dư hiện tại</li>
+  </ul>
+
+  <h3>MarketPriceSyncWorker</h3>
+  <p>Chạy định kỳ, đồng bộ giá thị trường từ API. Xóa toàn bộ cache cũ và ghi lại dữ liệu mới.</p>
+
+  <!-- 7. PAYWALL -->
+  <h2><span class="icon">💳</span> Paywall & Gói Dịch Vụ</h2>
+  <table>
+    <thead><tr><th>Gói</th><th>license</th><th>Đặc điểm</th></tr></thead>
+    <tbody>
+      <tr><td>Miễn phí</td><td><span class="tag">FREE</span></td><td>Giới hạn Community, Market, Strategy nâng cao</td></tr>
+      <tr><td>Mua một lần</td><td><span class="tag teal">ONE_TIME</span></td><td>Trọn đời, không cần gia hạn</td></tr>
+      <tr><td>Đăng ký tháng</td><td><span class="tag amber">MONTHLY</span></td><td>Tự động gia hạn hàng tháng</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 8. TRẠNG THÁI MÀN HÌNH -->
+  <div class="section-number page-break">PHẦN 6</div>
+  <h2><span class="icon">📋</span> Danh Sách Màn Hình & Trạng Thái</h2>
+
+  <table>
+    <thead><tr><th>Màn hình</th><th>Route</th><th>Trạng thái</th></tr></thead>
+    <tbody>
+      <tr><td>Onboarding</td><td><code>onboarding</code></td><td><span class="badge badge-done">✓ Hoàn chỉnh</span></td></tr>
+      <tr><td>Initial Balance</td><td><code>initial_balance</code></td><td><span class="badge badge-done">✓ Hoàn chỉnh</span></td></tr>
+      <tr><td>Home Dashboard</td><td><code>home</code></td><td><span class="badge badge-done">✓ Hoàn chỉnh</span></td></tr>
+      <tr><td>Transactions</td><td><code>transactions</code></td><td><span class="badge badge-done">✓ Hoàn chỉnh</span></td></tr>
+      <tr><td>Add / Edit Transaction</td><td><code>add_transaction</code> · <code>edit_transaction/{id}</code></td><td><span class="badge badge-done">✓ Hoàn chỉnh</span></td></tr>
+      <tr><td>Funds</td><td><code>funds</code></td><td><span class="badge badge-done">✓ Hoàn chỉnh</span></td></tr>
+      <tr><td>Fund Wizard</td><td><code>fund_wizard?id={id}</code></td><td><span class="badge badge-done">✓ Hoàn chỉnh</span></td></tr>
+      <tr><td>Fund Detail</td><td><code>fund_detail/{id}</code></td><td><span class="badge badge-stub">⚠ Stub</span></td></tr>
+      <tr><td>Salary Setup</td><td><code>salary_setup</code></td><td><span class="badge badge-stub">⚠ Stub</span></td></tr>
+      <tr><td>Explore</td><td><code>explore</code></td><td><span class="badge badge-done">✓ Hoàn chỉnh</span></td></tr>
+      <tr><td>Market Prices</td><td><code>market</code></td><td><span class="badge badge-done">✓ Hoàn chỉnh</span></td></tr>
+      <tr><td>Community</td><td><code>community</code></td><td><span class="badge badge-done">✓ Hoàn chỉnh</span></td></tr>
+      <tr><td>Create Post</td><td><code>create_post</code></td><td><span class="badge badge-done">✓ Hoàn chỉnh</span></td></tr>
+      <tr><td>Strategy</td><td><code>strategy</code></td><td><span class="badge badge-done">✓ Hoàn chỉnh</span></td></tr>
+      <tr><td>Statistics</td><td><code>statistics</code></td><td><span class="badge badge-wip">🔧 Đang phát triển</span></td></tr>
+      <tr><td>Settings</td><td><code>settings</code></td><td><span class="badge badge-done">✓ Hoàn chỉnh</span></td></tr>
+      <tr><td>Monthly Income Setup</td><td><code>monthly_income</code></td><td><span class="badge badge-done">✓ Hoàn chỉnh</span></td></tr>
+      <tr><td>Paywall</td><td><code>paywall</code></td><td><span class="badge badge-done">✓ Hoàn chỉnh</span></td></tr>
+    </tbody>
+  </table>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>📄 Tài liệu này được tạo tự động từ phân tích mã nguồn SaveMoney · 30/03/2026</p>
+    <p>Để cập nhật: chạy lại phân tích nghiệp vụ khi có thay đổi trong codebase.</p>
+  </div>
+
+</div>
+
+</body>
+</html>
